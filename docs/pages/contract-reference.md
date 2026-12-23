@@ -188,10 +188,10 @@ Some failures have no code in the tables above because they surface as a trap
 rather than a returned `Result` error:
 
 - **Authorisation.** `require_auth` failures abort the call. The transaction
-  must be signed by the address the function names: `sponsor` for
-  `create_grant` and `cancel_grant`, the grant's `institution` for
-  `attest_term`, the grant's `sponsor` for `dispute_term`, the escrow `admin`
-  for `resolve_dispute`, the registry `admin` for `verify`, `suspend`,
+  must be signed by the address the function names: `caller` for `register`,
+  `sponsor` for `create_grant` and `cancel_grant`, the grant's `institution`
+  for `attest_term`, the grant's `sponsor` for `dispute_term`, the escrow
+  `admin` for `resolve_dispute`, the registry `admin` for `verify`, `suspend`,
   `propose_admin` and `cancel_admin_proposal`, the institution's own admin for
   `update_payout`, and the proposed admin for `accept_admin`. Sign with the
   wrong key and the call traps with an auth error, not with `NotAdmin`.

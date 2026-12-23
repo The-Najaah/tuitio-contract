@@ -63,6 +63,10 @@ local dry run, is in the [releasing page](docs/pages/releasing.md).
    (`feat(scope): …`, `fix(scope): …`, `test: …`, `docs: …`).
 4. PRs require a passing CI run and one approval before merging.
 
+`CHANGELOG.md` is regenerated from `feat`, `fix`, `test`, and `docs` commits
+on each push to `main`. Pushing a `v*` tag creates a GitHub release with
+generated notes for that version.
+
 ## Code expectations
 
 - Match the existing style of the file you are touching.

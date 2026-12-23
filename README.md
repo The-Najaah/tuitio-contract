@@ -114,6 +114,7 @@ Requires Rust 1.96+ with the `wasm32v1-none` target and the Stellar CLI 27+.
 
 ```bash
 cargo test                  # unit + property tests, both contracts
+./scripts/coverage.sh       # coverage gate, needs cargo-llvm-cov
 stellar contract build      # wasm artifacts into target/
 SOURCE=my-key ./scripts/deploy_testnet.sh   # deploy + initialize, in order
 ```

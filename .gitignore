@@ -9,3 +9,4 @@ target/
 deployments/*local*.json
 !deployments/testnet.json
 test_snapshots/
+lcov.info

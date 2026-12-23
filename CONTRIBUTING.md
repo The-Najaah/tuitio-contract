@@ -15,6 +15,22 @@ cargo fmt --all -- --check && cargo clippy --all-targets -- -D warnings && cargo
 
 All three checks must pass before a PR is reviewable.
 
+## Coverage
+
+CI also gates line coverage of the contract code. Run the same gate locally:
+
+```bash
+rustup component add llvm-tools-preview
+cargo install cargo-llvm-cov --locked
+./scripts/coverage.sh
+```
+
+The script fails when line coverage drops below the threshold in
+`scripts/coverage.sh` (currently 97%, baseline 98.21%). Override it for a
+one-off run with `COVERAGE_MIN_LINES=95 ./scripts/coverage.sh`. Test modules
+are excluded from the figure — they run on every invocation, so their own
+coverage measures nothing.
+
 ## Workflow
 
 1. Comment on the issue you want to take, so work isn't duplicated.

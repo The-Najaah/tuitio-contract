@@ -32,6 +32,8 @@ mod registry;
 mod types;
 
 #[cfg(test)]
+mod error_docs_test;
+#[cfg(test)]
 mod property_test;
 #[cfg(test)]
 mod test;

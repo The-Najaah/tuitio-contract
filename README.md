@@ -118,6 +118,10 @@ stellar contract build      # wasm artifacts into target/
 SOURCE=my-key ./scripts/deploy_testnet.sh   # deploy + initialize, in order
 ```
 
+Every contract error, the condition that raises it, and the recommended client
+handling are tabulated in the
+[error reference](docs/pages/contract-reference.md#error-reference).
+
 The registry deploys **before** the escrow: the escrow stores the registry
 address at initialization and cross-calls it on every grant creation.
 

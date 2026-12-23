@@ -48,6 +48,25 @@ jobs:
       - name: Build wasm
         run: stellar contract build
 
+  specs:
+    name: Invariants and release tooling
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      # Fails when the spec, the INVARIANT[...] markers, the named functions and
+      # tests, or docs/pages/invariants.md disagree with each other.
+      - name: Check the invariant spec
+        run: python3 scripts/check_invariants.py
+
+      - name: Test the release tooling
+        run: python3 -m unittest discover -s scripts/release -p 'test_*.py' -v
+
   coverage:
     name: Coverage
     runs-on: ubuntu-latest
